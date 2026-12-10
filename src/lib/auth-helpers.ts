@@ -50,16 +50,22 @@ export function sanitizeCallbackUrl(
     return fallback;
   }
 
-  if (
-    trimmed === "/login" ||
-    trimmed.startsWith("/login?") ||
-    trimmed === "/register" ||
-    trimmed.startsWith("/register?")
-  ) {
+  try {
+    const parsed = new URL(trimmed, "http://localhost");
+    if (parsed.origin !== "http://localhost") {
+      return fallback;
+    }
+    const normalizedPath = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    if (
+      parsed.pathname === "/login" ||
+      parsed.pathname === "/register"
+    ) {
+      return fallback;
+    }
+    return normalizedPath;
+  } catch {
     return fallback;
   }
-
-  return trimmed;
 }
 
 /**

@@ -1,6 +1,7 @@
 "use server";
 
 import bcrypt from "bcryptjs";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { AuthError as NextAuthError } from "next-auth";
 import { signIn, signOut } from "@/auth";
@@ -12,8 +13,22 @@ import {
 } from "@/lib/api-response";
 import { getOptionalUser, sanitizeCallbackUrl } from "@/lib/auth-helpers";
 import { connectToDatabase } from "@/lib/mongodb";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { loginSchema, registerSchema } from "@/lib/validations/auth";
 import { User } from "@/models/User";
+
+async function getClientIp(): Promise<string> {
+  try {
+    const hdrs = await headers();
+    const forwarded = hdrs.get("x-forwarded-for");
+    if (forwarded) {
+      return forwarded.split(",")[0]?.trim() || "unknown";
+    }
+    return hdrs.get("x-real-ip")?.trim() || "unknown";
+  } catch {
+    return "unknown";
+  }
+}
 
 function toPlainObject(input: unknown): Record<string, unknown> {
   if (input instanceof FormData) {
@@ -37,6 +52,19 @@ export async function registerAction(rawInput: unknown): Promise<ActionResult> {
   const parsed = registerSchema.safeParse(toPlainObject(rawInput));
   if (!parsed.success) {
     return actionValidationError(parsed.error);
+  }
+
+  const clientIp = await getClientIp();
+  const rate = checkRateLimit(
+    `register:${clientIp}:${parsed.data.email}`,
+    5,
+    15 * 60_000
+  );
+  if (!rate.allowed) {
+    return {
+      success: false,
+      message: `Too many registration attempts. Please try again in ${rate.retryAfterSeconds}s.`,
+    };
   }
 
   try {
@@ -101,6 +129,19 @@ export async function loginAction(rawInput: unknown): Promise<ActionResult> {
   const parsed = loginSchema.safeParse(payload);
   if (!parsed.success) {
     return actionValidationError(parsed.error);
+  }
+
+  const clientIp = await getClientIp();
+  const rate = checkRateLimit(
+    `login:${clientIp}:${parsed.data.email}`,
+    10,
+    15 * 60_000
+  );
+  if (!rate.allowed) {
+    return {
+      success: false,
+      message: `Too many login attempts. Please try again in ${rate.retryAfterSeconds}s.`,
+    };
   }
 
   try {

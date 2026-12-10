@@ -4,6 +4,7 @@ import Google from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 import { Types } from "mongoose";
 import { connectToDatabase } from "@/lib/mongodb";
+import { checkRateLimit } from "@/lib/rate-limit";
 import { loginSchema } from "@/lib/validations/auth";
 import { User } from "@/models/User";
 
@@ -17,6 +18,15 @@ const providers: NextAuthConfig["providers"] = [
     async authorize(credentials) {
       const parsed = loginSchema.safeParse(credentials);
       if (!parsed.success) {
+        return null;
+      }
+
+      const rate = checkRateLimit(
+        `auth-credentials:${parsed.data.email}`,
+        15,
+        15 * 60_000
+      );
+      if (!rate.allowed) {
         return null;
       }
 
