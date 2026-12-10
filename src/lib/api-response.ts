@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { NextResponse } from "next/server";
 import { z, ZodError, type ZodType } from "zod";
 import { AuthError } from "@/lib/auth-helpers";
@@ -150,6 +151,8 @@ function isMongooseCastError(error: unknown): boolean {
 }
 
 export function handleApiError(error: unknown): NextResponse {
+  unstable_rethrow(error);
+
   if (error instanceof AuthError) {
     return apiError(error.message, error.statusCode, error.code);
   }
@@ -208,6 +211,8 @@ export function actionError(
   error: unknown,
   fallbackMessage = "Something went wrong. Please try again."
 ): ActionResult<never> {
+  unstable_rethrow(error);
+
   if (error instanceof AuthError || error instanceof AppError) {
     return {
       success: false,
