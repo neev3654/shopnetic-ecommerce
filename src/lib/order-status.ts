@@ -67,6 +67,7 @@ const REASON_REQUIRED_STATUSES = new Set<OrderStatus>([
   "CANCELLED",
   "REJECTED",
   "RETURN_REQUESTED",
+  "RETURNED",
   "RETURN_REJECTED",
 ]);
 

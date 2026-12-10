@@ -106,7 +106,7 @@ assert.equal(requiresReason("REJECTED"), true);
 assert.equal(requiresReason("RETURN_REQUESTED"), true);
 assert.equal(requiresReason("RETURN_REJECTED"), true);
 assert.equal(requiresReason("CONFIRMED"), false);
-assert.equal(requiresReason("RETURNED"), false);
+assert.equal(requiresReason("RETURNED"), true);
 
 assert.equal(restoresStock("CANCELLED"), true);
 assert.equal(restoresStock("REJECTED"), true);

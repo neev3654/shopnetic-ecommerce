@@ -138,7 +138,7 @@ The single source of truth for order transitions lives in `src/lib/order-status.
 | `CONFIRMED` | `CANCELLED` | `USER`, `ADMIN` | Yes | Yes | Restores product & variant stock |
 | `SHIPPED` | `DELIVERED` | `ADMIN` | No | No | Sets `deliveredAt`; records `SALE` entry |
 | `DELIVERED` | `RETURN_REQUESTED` | `USER` | Yes | No | Allowed only within 7 days of `deliveredAt` |
-| `RETURN_REQUESTED` | `RETURNED` | `ADMIN` | No | Yes | Restores stock; records `REFUND` entry |
+| `RETURN_REQUESTED` | `RETURNED` | `ADMIN` | Yes | Yes | Restores stock; records `REFUND` entry |
 | `RETURN_REQUESTED` | `RETURN_REJECTED` | `ADMIN` | Yes | No | Customer keeps item; no refund entry |
 
 **Terminal statuses** (no further transitions): `CANCELLED`, `REJECTED`, `RETURNED`, `RETURN_REJECTED`.
