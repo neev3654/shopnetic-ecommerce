@@ -107,16 +107,32 @@ function generateOrderNumber(): string {
     String(parts.month).padStart(2, "0"),
     String(parts.day).padStart(2, "0"),
   ].join("");
-  const suffix = crypto.randomBytes(2).toString("hex").toUpperCase();
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let suffix = "";
+  for (let i = 0; i < 4; i += 1) {
+    suffix += alphabet[crypto.randomInt(0, alphabet.length)];
+  }
   return `SHP-${dateStr}-${suffix}`;
 }
 
 function resolveVariantPriceAndStock(
   product: Pick<IProduct, "price" | "stock" | "variants">,
   variant?: string
-): { price: number; stock: number } {
-  if (!variant || !product.variants?.length) {
-    return { price: product.price, stock: product.stock };
+): {
+  price: number;
+  stock: number;
+  hasVariantStockOverride: boolean;
+  valid: boolean;
+  resolvedVariant?: string;
+} {
+  if (!product.variants?.length || !variant) {
+    return {
+      price: product.price,
+      stock: product.stock,
+      hasVariantStockOverride: false,
+      valid: true,
+      resolvedVariant: undefined,
+    };
   }
 
   for (const group of product.variants) {
@@ -125,11 +141,20 @@ function resolveVariantPriceAndStock(
       return {
         price: option.price ?? product.price,
         stock: option.stock ?? product.stock,
+        hasVariantStockOverride: option.stock !== undefined,
+        valid: true,
+        resolvedVariant: option.value,
       };
     }
   }
 
-  return { price: product.price, stock: product.stock };
+  return {
+    price: product.price,
+    stock: 0,
+    hasVariantStockOverride: false,
+    valid: false,
+    resolvedVariant: undefined,
+  };
 }
 
 function serializeOrder(
@@ -238,10 +263,17 @@ export async function placeOrder(
           );
         }
 
-        const { price, stock: effectiveStock } = resolveVariantPriceAndStock(
-          product,
-          cartItem.variant
-        );
+        const resolved = resolveVariantPriceAndStock(product, cartItem.variant);
+        if (!resolved.valid) {
+          throw new AppError(
+            `Selected variant "${cartItem.variant}" is no longer available for "${product.name}".`,
+            400,
+            "INVALID_VARIANT"
+          );
+        }
+
+        const { price, stock: effectiveStock, hasVariantStockOverride, resolvedVariant } =
+          resolved;
 
         if (effectiveStock < cartItem.quantity) {
           throw new ConflictError(
@@ -249,15 +281,50 @@ export async function placeOrder(
           );
         }
 
-        const decremented = await Product.findOneAndUpdate(
-          {
-            _id: product._id,
-            isActive: true,
-            stock: { $gte: cartItem.quantity },
-          },
-          { $inc: { stock: -cartItem.quantity } },
-          { session, returnDocument: "after" }
-        );
+        const decremented = hasVariantStockOverride && resolvedVariant
+          ? await Product.findOneAndUpdate(
+              {
+                _id: product._id,
+                isActive: true,
+                stock: { $gte: cartItem.quantity },
+                variants: {
+                  $elemMatch: {
+                    options: {
+                      $elemMatch: {
+                        value: resolvedVariant,
+                        stock: { $gte: cartItem.quantity },
+                      },
+                    },
+                  },
+                },
+              },
+              {
+                $inc: {
+                  stock: -cartItem.quantity,
+                  "variants.$[v].options.$[o].stock": -cartItem.quantity,
+                },
+              },
+              {
+                session,
+                returnDocument: "after",
+                arrayFilters: [
+                  { "v.options.value": resolvedVariant },
+                  {
+                    "o.value": resolvedVariant,
+                    "o.stock": { $gte: cartItem.quantity },
+                  },
+                ],
+              }
+            )
+          : await Product.findOneAndUpdate(
+              {
+                _id: product._id,
+                isActive: true,
+                stock: { $gte: cartItem.quantity },
+              },
+              { $inc: { stock: -cartItem.quantity } },
+              { session, returnDocument: "after" }
+            );
 
         if (!decremented) {
           throw new ConflictError(
@@ -273,7 +340,7 @@ export async function placeOrder(
           name: product.name,
           image: product.images?.[0] ?? "",
           price,
-          ...(cartItem.variant ? { variant: cartItem.variant } : {}),
+          ...(resolvedVariant ? { variant: resolvedVariant } : {}),
           quantity: cartItem.quantity,
         });
       }
@@ -530,11 +597,29 @@ export async function changeStatus(params: {
 
       if (restoresStock(to)) {
         for (const item of order.items) {
-          await Product.updateOne(
-            { _id: item.product },
-            { $inc: { stock: item.quantity } },
-            { session }
-          );
+          if (item.variant) {
+            await Product.updateOne(
+              { _id: item.product },
+              {
+                $inc: {
+                  stock: item.quantity,
+                  "variants.$[].options.$[o].stock": item.quantity,
+                },
+              },
+              {
+                session,
+                arrayFilters: [
+                  { "o.value": item.variant, "o.stock": { $type: "number" } },
+                ],
+              }
+            );
+          } else {
+            await Product.updateOne(
+              { _id: item.product },
+              { $inc: { stock: item.quantity } },
+              { session }
+            );
+          }
           affectedProductIds.push(item.product.toString());
         }
       }

@@ -41,9 +41,13 @@ function makeCartKey(productId: string, variant?: string): string {
 function resolveProductPricingAndStock(
   product: ProductLookupRecord,
   variant?: string
-): { price: number; stock: number } {
-  if (!variant || !product.variants?.length) {
-    return { price: product.price, stock: product.stock };
+): { price: number; stock: number; variant?: string } | null {
+  if (!product.variants?.length) {
+    return { price: product.price, stock: product.stock, variant: undefined };
+  }
+
+  if (!variant) {
+    return { price: product.price, stock: product.stock, variant: undefined };
   }
 
   for (const group of product.variants) {
@@ -52,11 +56,13 @@ function resolveProductPricingAndStock(
       return {
         price: matched.price ?? product.price,
         stock: matched.stock ?? product.stock,
+        variant: matched.value,
       };
     }
   }
 
-  return { price: product.price, stock: product.stock };
+  // Tampered or discontinued variant option
+  return null;
 }
 
 /**
@@ -82,11 +88,16 @@ export function mergeCartItems(
       return;
     }
 
-    const variant = normalizeVariant(line.variant);
-    const { price, stock } = resolveProductPricingAndStock(product, variant);
-    if (stock <= 0) {
+    const rawVariant = normalizeVariant(line.variant);
+    const resolved = resolveProductPricingAndStock(product, rawVariant);
+    if (!resolved || resolved.stock <= 0) {
       changed = true;
       return;
+    }
+
+    const { price, stock, variant } = resolved;
+    if (variant !== rawVariant) {
+      changed = true;
     }
 
     const safeIncomingQty = Math.max(1, Math.floor(line.quantity));
