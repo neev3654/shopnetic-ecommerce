@@ -392,3 +392,89 @@ export async function deleteReview(
 
   return { deleted: true, productId };
 }
+
+export interface AdminReviewListItem {
+  _id: string;
+  rating: number;
+  comment: string;
+  product: {
+    _id: string;
+    name: string;
+  };
+  user: {
+    _id: string;
+    name: string;
+    email: string;
+  };
+  createdAt: string;
+}
+
+export async function listAdminReviews(
+  options: { page?: number; limit?: number; productId?: string } = {}
+): Promise<{
+  items: AdminReviewListItem[];
+  total: number;
+  page: number;
+  totalPages: number;
+}> {
+  await connectToDatabase();
+
+  const page = Math.max(1, Math.floor(options.page ?? 1));
+  const limit = Math.min(50, Math.max(1, Math.floor(options.limit ?? 20)));
+  const skip = (page - 1) * limit;
+
+  const filter: Record<string, unknown> = {};
+  if (options.productId) {
+    assertValidObjectId(options.productId, "product ID");
+    filter.product = options.productId;
+  }
+
+  const [docs, total] = await Promise.all([
+    Review.find(filter)
+      .populate("user", "name email")
+      .populate("product", "name")
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit)
+      .lean(),
+    Review.countDocuments(filter),
+  ]);
+
+  const items: AdminReviewListItem[] = docs.map((doc) => {
+    const populatedUser = doc.user as unknown as {
+      _id?: Types.ObjectId;
+      name?: string;
+      email?: string;
+    } | null;
+    const populatedProduct = doc.product as unknown as {
+      _id?: Types.ObjectId;
+      name?: string;
+    } | null;
+
+    return {
+      _id: doc._id.toString(),
+      rating: doc.rating,
+      comment: doc.comment,
+      product: {
+        _id: populatedProduct?._id?.toString() ?? "",
+        name: populatedProduct?.name ?? "Deleted Product",
+      },
+      user: {
+        _id: populatedUser?._id?.toString() ?? "",
+        name: populatedUser?.name ?? "Customer",
+        email: populatedUser?.email ?? "",
+      },
+      createdAt:
+        doc.createdAt instanceof Date
+          ? doc.createdAt.toISOString()
+          : String(doc.createdAt),
+    };
+  });
+
+  return {
+    items,
+    total,
+    page,
+    totalPages: Math.max(1, Math.ceil(total / limit)),
+  };
+}
