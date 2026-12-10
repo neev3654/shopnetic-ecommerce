@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "seed": "tsx scripts/seed.ts",
-    "seed:reset": "tsx scripts/seed.ts --reset"
+    "seed:reset": "tsx scripts/seed.ts --reset",
+    "check:db": "tsx --env-file=.env.local scripts/check-db.ts",
+    "smoke": "tsx --env-file=.env.local scripts/smoke-test.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
