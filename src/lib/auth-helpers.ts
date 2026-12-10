@@ -1,7 +1,16 @@
-import { auth, type SessionUser } from "@/auth";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
 import { USER_ROLES, type UserRole } from "@/types";
 
 export type AuthErrorCode = "UNAUTHORIZED" | "FORBIDDEN";
+
+export interface SessionUser {
+  id: string;
+  name?: string | null;
+  email?: string | null;
+  image?: string | null;
+  role: UserRole;
+}
 
 export class AuthError extends Error {
   readonly statusCode: 401 | 403;
@@ -17,6 +26,40 @@ export class AuthError extends Error {
 
 function isValidRole(role: unknown): role is UserRole {
   return typeof role === "string" && (USER_ROLES as readonly string[]).includes(role);
+}
+
+/**
+ * Allows only safe relative app paths for post-auth redirects (blocks open redirects).
+ */
+export function sanitizeCallbackUrl(
+  rawUrl?: string | null,
+  fallback = "/"
+): string {
+  if (!rawUrl || typeof rawUrl !== "string") {
+    return fallback;
+  }
+
+  const trimmed = rawUrl.trim();
+  if (
+    !trimmed.startsWith("/") ||
+    trimmed.startsWith("//") ||
+    trimmed.startsWith("/\\") ||
+    trimmed.includes("\\") ||
+    /[\u0000-\u001F\u007F]/.test(trimmed)
+  ) {
+    return fallback;
+  }
+
+  if (
+    trimmed === "/login" ||
+    trimmed.startsWith("/login?") ||
+    trimmed === "/register" ||
+    trimmed.startsWith("/register?")
+  ) {
+    return fallback;
+  }
+
+  return trimmed;
 }
 
 /**
@@ -58,4 +101,14 @@ export async function requireAdmin(): Promise<SessionUser> {
     throw new AuthError("Admin access required", 403);
   }
   return user;
+}
+
+/**
+ * Redirects already-authenticated users away from guest-only pages (/login, /register).
+ */
+export async function requireGuest(redirectTo = "/"): Promise<void> {
+  const user = await getOptionalUser();
+  if (user) {
+    redirect(sanitizeCallbackUrl(redirectTo, "/"));
+  }
 }
