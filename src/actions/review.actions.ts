@@ -19,6 +19,7 @@ import { reviewSchema } from "@/lib/validations/review";
 function revalidateProductReviewPaths(productId: string): void {
   revalidateTag("products", "max");
   revalidateTag(`product-${productId}`, "max");
+  revalidatePath("/");
   revalidatePath(`/products/${productId}`);
   revalidatePath("/products");
 }

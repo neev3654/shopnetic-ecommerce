@@ -64,6 +64,7 @@ export interface DeleteProductResult {
   deleted: boolean;
   softDeleted: boolean;
   id: string;
+  category: string;
 }
 
 function escapeRegex(value: string): string {
@@ -365,7 +366,7 @@ export async function deleteProduct(id: string): Promise<DeleteProductResult> {
   assertValidObjectId(id);
   await connectToDatabase();
 
-  const existing = await Product.findById(id).select("_id").lean();
+  const existing = await Product.findById(id).select("_id category").lean();
   if (!existing) {
     throw new NotFoundError("Product not found");
   }
@@ -377,6 +378,7 @@ export async function deleteProduct(id: string): Promise<DeleteProductResult> {
       deleted: true,
       softDeleted: true,
       id,
+      category: existing.category,
     };
   }
 
@@ -385,5 +387,6 @@ export async function deleteProduct(id: string): Promise<DeleteProductResult> {
     deleted: true,
     softDeleted: false,
     id,
+    category: existing.category,
   };
 }

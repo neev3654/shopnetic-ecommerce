@@ -78,6 +78,14 @@ export async function listReviews(
   assertValidObjectId(productId, "product ID");
   await connectToDatabase();
 
+  const productExists = await Product.exists({
+    _id: productId,
+    isActive: true,
+  });
+  if (!productExists) {
+    throw new NotFoundError("Product not found");
+  }
+
   const page = Math.max(1, Math.floor(options.page ?? 1));
   const limit = Math.min(50, Math.max(1, Math.floor(options.limit ?? 10)));
   const skip = (page - 1) * limit;

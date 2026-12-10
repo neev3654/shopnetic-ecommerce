@@ -33,6 +33,7 @@ function revalidateOrderAndProductPaths(
 
   if (affectedProductIds.length > 0) {
     revalidateTag("products", "max");
+    revalidatePath("/");
     revalidatePath("/products");
     for (const productId of affectedProductIds) {
       revalidateTag(`product-${productId}`, "max");

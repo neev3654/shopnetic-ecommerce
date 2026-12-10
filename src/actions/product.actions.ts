@@ -79,7 +79,7 @@ export async function deleteProductAction(
     await requireAdmin();
 
     const result = await deleteProduct(id);
-    revalidateProductCaches(id);
+    revalidateProductCaches(id, result.category);
 
     const message = result.softDeleted
       ? "Product is referenced by existing orders and has been deactivated."
