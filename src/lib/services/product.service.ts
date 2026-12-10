@@ -351,7 +351,7 @@ export async function updateProduct(
   const updated = await Product.findByIdAndUpdate(
     id,
     { $set: input },
-    { new: true, runValidators: true }
+    { returnDocument: "after", runValidators: true }
   ).lean();
 
   if (!updated) {

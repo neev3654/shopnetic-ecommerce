@@ -60,7 +60,7 @@ async function seedProducts(): Promise<{ createdOrUpdated: number }> {
           numReviews: 0,
         },
       },
-      { upsert: true, new: true, runValidators: true }
+      { upsert: true, returnDocument: "after", runValidators: true }
     );
     count += 1;
   }

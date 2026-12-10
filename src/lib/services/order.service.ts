@@ -256,7 +256,7 @@ export async function placeOrder(
             stock: { $gte: cartItem.quantity },
           },
           { $inc: { stock: -cartItem.quantity } },
-          { session, new: true }
+          { session, returnDocument: "after" }
         );
 
         if (!decremented) {
@@ -519,7 +519,7 @@ export async function changeStatus(params: {
             },
           },
         },
-        { session, new: true }
+        { session, returnDocument: "after" }
       );
 
       if (!updated) {

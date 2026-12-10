@@ -229,7 +229,7 @@ export async function mergeCart(
   await Cart.findOneAndUpdate(
     { user: userId },
     { $set: { items: toDbCartItems(items) } },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   return items;
@@ -261,7 +261,7 @@ export async function setCart(
   await Cart.findOneAndUpdate(
     { user: userId },
     { $set: { items: toDbCartItems(sanitized) } },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   return sanitized;
