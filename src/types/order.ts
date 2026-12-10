@@ -1,21 +1,11 @@
 import type { Types } from "mongoose";
+import { ORDER_STATUSES, type OrderStatus } from "@/lib/order-status";
 import type { UserRole } from "./user";
 
 export const PAYMENT_METHODS = ["COD"] as const;
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 
-export const ORDER_STATUSES = [
-  "PENDING",
-  "CONFIRMED",
-  "SHIPPED",
-  "DELIVERED",
-  "CANCELLED",
-  "REJECTED",
-  "RETURN_REQUESTED",
-  "RETURNED",
-  "RETURN_REJECTED",
-] as const;
-export type OrderStatus = (typeof ORDER_STATUSES)[number];
+export { ORDER_STATUSES, type OrderStatus };
 
 export interface IOrderItem {
   product: Types.ObjectId;
