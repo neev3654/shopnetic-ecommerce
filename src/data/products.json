@@ -1,0 +1,250 @@
+[
+  {
+    "name": "AeroPulse ANC Wireless Headphones",
+    "description": "Over-ear Bluetooth 5.3 headphones with 40-hour battery life, hybrid active noise cancellation, and multipoint pairing.",
+    "price": 4999,
+    "stock": 35,
+    "category": "Electronics",
+    "subCategory": "Audio",
+    "brand": "SoundWave",
+    "images": [
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": [
+      {
+        "name": "Color",
+        "options": [
+          { "value": "Matte Black", "stock": 20 },
+          { "value": "Cloud Silver", "price": 5299, "stock": 15 }
+        ]
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "NovaBook Pro USB-C Hub 8-in-1",
+    "description": "Aluminum multiport adapter featuring 4K 60Hz HDMI, 100W PD pass-through charging, Gigabit Ethernet, and dual SD readers.",
+    "price": 2299,
+    "stock": 50,
+    "category": "Electronics",
+    "subCategory": "Accessories",
+    "brand": "VoltEdge",
+    "images": [
+      "https://images.unsplash.com/photo-1625723044792-44de16ccb4e9?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": [],
+    "isActive": true
+  },
+  {
+    "name": "KeyCraft 75% Mechanical Keyboard",
+    "description": "Hot-swappable compact mechanical keyboard with gasket mount, PBT double-shot keycaps, and tri-mode wireless connectivity.",
+    "price": 5499,
+    "stock": 22,
+    "category": "Electronics",
+    "subCategory": "Peripherals",
+    "brand": "KeyCraft",
+    "images": [
+      "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": [
+      {
+        "name": "Switch",
+        "options": [
+          { "value": "Linear Red", "stock": 12 },
+          { "value": "Tactile Brown", "price": 5699, "stock": 10 }
+        ]
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "ChronoFit AMOLED Smart Watch",
+    "description": "1.43-inch AMOLED display smartwatch with continuous heart-rate tracking, SpO2 sensor, GPS, and 10-day battery life.",
+    "price": 3999,
+    "stock": 40,
+    "category": "Electronics",
+    "subCategory": "Wearables",
+    "brand": "ChronoFit",
+    "images": [
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": [
+      {
+        "name": "Strap",
+        "options": [
+          { "value": "Obsidian Silicone", "stock": 25 },
+          { "value": "Alpine Nylon", "price": 4299, "stock": 15 }
+        ]
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "UrbanLoom Heavyweight Cotton Hoodie",
+    "description": "420 GSM combed organic cotton fleece hoodie with drop-shoulder relaxed fit and double-lined hood.",
+    "price": 1799,
+    "stock": 60,
+    "category": "Fashion",
+    "subCategory": "Hoodies",
+    "brand": "UrbanLoom",
+    "images": [
+      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": [
+      {
+        "name": "Size",
+        "options": [
+          { "value": "S", "stock": 12 },
+          { "value": "M", "stock": 20 },
+          { "value": "L", "stock": 18 },
+          { "value": "XL", "stock": 10 }
+        ]
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "BreezeWeave Linen Overshirt",
+    "description": "Breathable 100% European flax linen overshirt tailored for warm weather layering with corozo nut buttons.",
+    "price": 1499,
+    "stock": 45,
+    "category": "Fashion",
+    "subCategory": "Shirts",
+    "brand": "UrbanLoom",
+    "images": [
+      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": [
+      {
+        "name": "Size",
+        "options": [
+          { "value": "S", "stock": 10 },
+          { "value": "M", "stock": 15 },
+          { "value": "L", "stock": 12 },
+          { "value": "XL", "stock": 8 }
+        ]
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "StrideX CloudFoam Running Shoes",
+    "description": "Lightweight daily trainer with engineered mesh upper, nitrogen-infused midsole, and high-abrasion rubber outsole.",
+    "price": 3299,
+    "stock": 38,
+    "category": "Footwear",
+    "subCategory": "Running",
+    "brand": "StrideX",
+    "images": [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": [
+      {
+        "name": "UK Size",
+        "options": [
+          { "value": "UK 7", "stock": 8 },
+          { "value": "UK 8", "stock": 12 },
+          { "value": "UK 9", "stock": 10 },
+          { "value": "UK 10", "stock": 8 }
+        ]
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "CourtClassic Leather Sneakers",
+    "description": "Minimalist low-top sneakers crafted from full-grain leather with cushioned OrthoLite insole.",
+    "price": 2799,
+    "stock": 30,
+    "category": "Footwear",
+    "subCategory": "Casual",
+    "brand": "StrideX",
+    "images": [
+      "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": [
+      {
+        "name": "UK Size",
+        "options": [
+          { "value": "UK 7", "stock": 6 },
+          { "value": "UK 8", "stock": 10 },
+          { "value": "UK 9", "stock": 9 },
+          { "value": "UK 10", "stock": 5 }
+        ]
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "Nomad 28L Weatherproof Backpack",
+    "description": "Recycled ballistic nylon commuter backpack with padded 16-inch laptop sleeve, luggage pass-through, and water-resistant zippers.",
+    "price": 2499,
+    "stock": 28,
+    "category": "Accessories",
+    "subCategory": "Bags",
+    "brand": "TrailPeak",
+    "images": [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": [
+      {
+        "name": "Color",
+        "options": [
+          { "value": "Charcoal", "stock": 18 },
+          { "value": "Olive", "stock": 10 }
+        ]
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "AeroSteel Insulated Flask 750ml",
+    "description": "Double-wall vacuum-insulated 18/8 stainless steel bottle that keeps drinks cold for 24 hours or hot for 12 hours.",
+    "price": 699,
+    "stock": 80,
+    "category": "Home & Living",
+    "subCategory": "Drinkware",
+    "brand": "TrailPeak",
+    "images": [
+      "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": [
+      {
+        "name": "Capacity",
+        "options": [
+          { "value": "500ml", "price": 599, "stock": 35 },
+          { "value": "750ml", "price": 699, "stock": 45 }
+        ]
+      }
+    ],
+    "isActive": true
+  },
+  {
+    "name": "NordicGlow Desk Lamp",
+    "description": "Stepless touch-dimmable aluminum LED desk lamp with 3 color temperature modes and built-in USB charging port.",
+    "price": 1899,
+    "stock": 25,
+    "category": "Home & Living",
+    "subCategory": "Lighting",
+    "brand": "HearthCraft",
+    "images": [
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": [],
+    "isActive": true
+  },
+  {
+    "name": "BaristaPour Ceramic Coffee Mug Set",
+    "description": "Set of two handcrafted matte stoneware mugs (320ml each), microwave and dishwasher safe.",
+    "price": 449,
+    "stock": 90,
+    "category": "Home & Living",
+    "subCategory": "Kitchenware",
+    "brand": "HearthCraft",
+    "images": [
+      "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": [],
+    "isActive": true
+  }
+]
