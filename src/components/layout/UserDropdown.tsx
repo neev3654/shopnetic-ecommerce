@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Heart, LogOut, Package, ShieldCheck, User } from "lucide-react";
-import { logoutAction } from "@/actions/auth.actions";
+import { ChevronDown, Heart, Package, ShieldCheck, User } from "lucide-react";
+import { LogoutFormButton } from "@/components/layout/LogoutFormButton";
 import type { SessionUser } from "@/lib/auth-helpers";
 
 export interface UserDropdownProps {
@@ -123,22 +123,11 @@ export function UserDropdown({ user }: UserDropdownProps) {
             </Link>
           ) : null}
 
-          <form
-            action={async () => {
-              setOpen(false);
-              await logoutAction();
-            }}
+          <LogoutFormButton
+            role="menuitem"
+            onBeforeLogout={() => setOpen(false)}
             className="mt-1 border-t border-[var(--border)] pt-1"
-          >
-            <button
-              type="submit"
-              role="menuitem"
-              className="flex w-full items-center gap-2 rounded-[var(--radius-md)] px-3 py-2 text-left text-sm text-[var(--danger)] hover:bg-red-50 cursor-pointer"
-            >
-              <LogOut className="h-4 w-4" aria-hidden="true" />
-              Logout
-            </button>
-          </form>
+          />
         </div>
       ) : null}
     </div>

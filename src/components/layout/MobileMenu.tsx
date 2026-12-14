@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Heart, LogOut, Menu, Package, ShieldCheck, X } from "lucide-react";
-import { logoutAction } from "@/actions/auth.actions";
+import { Heart, Menu, Package, ShieldCheck, X } from "lucide-react";
+import { LogoutFormButton } from "@/components/layout/LogoutFormButton";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { SearchBox } from "@/components/layout/SearchBox";
 import type { SessionUser } from "@/lib/auth-helpers";
@@ -77,20 +77,10 @@ export function MobileMenu({ user }: MobileMenuProps) {
                       Admin Panel
                     </Link>
                   ) : null}
-                  <form
-                    action={async () => {
-                      setOpen(false);
-                      await logoutAction();
-                    }}
-                  >
-                    <button
-                      type="submit"
-                      className="flex w-full items-center gap-2 rounded-[var(--radius-md)] px-3 py-2 text-left text-sm font-medium text-[var(--danger)] hover:bg-red-50 cursor-pointer"
-                    >
-                      <LogOut className="h-4 w-4" aria-hidden="true" />
-                      Logout
-                    </button>
-                  </form>
+                  <LogoutFormButton
+                    onBeforeLogout={() => setOpen(false)}
+                    buttonClassName="font-medium"
+                  />
                 </>
               ) : (
                 <div className="grid grid-cols-2 gap-2 pt-2">
