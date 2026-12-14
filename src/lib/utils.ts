@@ -69,3 +69,24 @@ export function truncateText(text: string, maxLength = 120): string {
   }
   return `${text.slice(0, Math.max(0, maxLength - 1)).trimEnd()}…`;
 }
+
+/** Ensures a client/query redirect target stays a relative in-app path. */
+export function sanitizeRelativePath(
+  rawUrl?: string | null,
+  fallback = "/"
+): string {
+  const trimmed = (rawUrl ?? "").trim();
+  if (
+    !trimmed.startsWith("/") ||
+    trimmed.startsWith("//") ||
+    trimmed.startsWith("/\\") ||
+    trimmed.includes("://")
+  ) {
+    return fallback;
+  }
+  return trimmed;
+}
+
+export function firstQueryParam(value?: string | string[]): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
