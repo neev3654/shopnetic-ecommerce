@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import type { IProductVariant } from "@/types";
 import { cn, formatPrice } from "@/lib/utils";
 
@@ -20,6 +21,8 @@ export function ProductVariantSelector({
   onSelectVariant,
   compact = false,
 }: ProductVariantSelectorProps) {
+  const compactSelectId = useId();
+
   if (variants.length === 0) {
     return null;
   }
@@ -38,9 +41,12 @@ export function ProductVariantSelector({
 
     return (
       <div>
-        <label className="sr-only">Select variant</label>
+        <label htmlFor={compactSelectId} className="sr-only">
+          Select variant
+        </label>
         <select
-          aria-label="Select variant"
+          id={compactSelectId}
+          name="variant"
           value={selectedVariant}
           onChange={(event) => onSelectVariant(event.target.value)}
           className="h-8 w-full rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 text-xs text-[var(--ink)] focus:border-[var(--primary)] focus:outline-none"

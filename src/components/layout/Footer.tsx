@@ -13,7 +13,7 @@ export function Footer() {
                 alt="Shopnetic"
                 width={136}
                 height={30}
-                className="h-7 w-auto"
+                className="h-[30px] w-[136px]"
               />
             </Link>
             <p className="text-sm text-[var(--ink-subtle)]">

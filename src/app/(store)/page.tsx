@@ -124,7 +124,7 @@ export default async function HomePage() {
                       <Layers className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="text-xs font-medium text-[var(--ink-subtle)]">
-                      {cat.totalCount} items
+                      {cat.totalCount} {cat.totalCount === 1 ? "item" : "items"}
                     </span>
                   </div>
                   <div className="mt-4">
