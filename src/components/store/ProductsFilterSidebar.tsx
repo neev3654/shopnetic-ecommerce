@@ -29,6 +29,19 @@ export function ProductsFilterSidebar({
 
   const [minPrice, setMinPrice] = useState(currentMinPrice);
   const [maxPrice, setMaxPrice] = useState(currentMaxPrice);
+  const [prevUrlPrices, setPrevUrlPrices] = useState({
+    min: currentMinPrice,
+    max: currentMaxPrice,
+  });
+
+  if (
+    prevUrlPrices.min !== currentMinPrice ||
+    prevUrlPrices.max !== currentMaxPrice
+  ) {
+    setPrevUrlPrices({ min: currentMinPrice, max: currentMaxPrice });
+    setMinPrice(currentMinPrice);
+    setMaxPrice(currentMaxPrice);
+  }
 
   const updateParams = (updates: Record<string, string | null>) => {
     const next = new URLSearchParams(searchParams.toString());

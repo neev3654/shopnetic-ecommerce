@@ -1,14 +1,12 @@
 import { Suspense, type ReactNode } from "react";
-import { connection } from "next/server";
 import { ProductsFilterSidebar } from "@/components/store/ProductsFilterSidebar";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { getBrands, getCategoriesTree } from "@/lib/services/product.service";
+import { getCachedBrands, getCachedCategoriesTree } from "@/lib/cache/catalog.cache";
 
 async function ProductsSidebarLoader() {
-  await connection();
   const [categoriesTree, brands] = await Promise.all([
-    getCategoriesTree(false),
-    getBrands(false),
+    getCachedCategoriesTree(),
+    getCachedBrands(),
   ]);
 
   return (
