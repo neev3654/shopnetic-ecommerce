@@ -3,17 +3,19 @@
 import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 import { useHydrated } from "@/hooks/useHydrated";
+import {
+  selectCartHasHydrated,
+  selectTotalItems,
+  useCartStore,
+} from "@/lib/stores";
 
-export interface CartBadgeProps {
-  /**
-   * Temporary stub count until the persisted Zustand cart store is wired up.
-   */
-  stubCount?: number;
-}
+export function CartBadge() {
+  const domHydrated = useHydrated();
+  const storeHydrated = useCartStore(selectCartHasHydrated);
+  const totalItems = useCartStore(selectTotalItems);
 
-export function CartBadge({ stubCount = 0 }: CartBadgeProps) {
-  const hydrated = useHydrated();
-  const itemCount = hydrated ? stubCount : null;
+  const isReady = domHydrated && storeHydrated;
+  const itemCount = isReady ? totalItems : null;
 
   return (
     <Link

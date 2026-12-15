@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { CartSyncMount } from "@/components/cart/CartSyncMount";
 import { Footer } from "@/components/layout/Footer";
 import { LayoutChrome } from "@/components/layout/LayoutChrome";
 import { Navbar } from "@/components/layout/Navbar";
@@ -35,6 +37,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LayoutChrome navbar={<Navbar />} footer={<Footer />}>
           {children}
         </LayoutChrome>
+        <Suspense fallback={null}>
+          <CartSyncMount />
+        </Suspense>
         <Toaster />
       </body>
     </html>
