@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import type { IProductVariant } from "@/types";
 
 export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
@@ -89,4 +90,54 @@ export function sanitizeRelativePath(
 
 export function firstQueryParam(value?: string | string[]): string | undefined {
   return Array.isArray(value) ? value[0] : value;
+}
+
+export function slugifyCategory(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function resolveVariantSelection(
+  variants: IProductVariant[],
+  basePrice: number,
+  baseStock: number,
+  selectedVariant?: string
+): {
+  hasVariants: boolean;
+  price: number;
+  stock: number;
+  selectedOptionFound: boolean;
+} {
+  const hasVariants = variants.some((group) => group.options.length > 0);
+  if (!hasVariants || !selectedVariant?.trim()) {
+    return {
+      hasVariants,
+      price: basePrice,
+      stock: baseStock,
+      selectedOptionFound: false,
+    };
+  }
+
+  for (const group of variants) {
+    const match = group.options.find((opt) => opt.value === selectedVariant);
+    if (match) {
+      return {
+        hasVariants,
+        price: match.price ?? basePrice,
+        stock: match.stock ?? baseStock,
+        selectedOptionFound: true,
+      };
+    }
+  }
+
+  return {
+    hasVariants,
+    price: basePrice,
+    stock: baseStock,
+    selectedOptionFound: false,
+  };
 }
