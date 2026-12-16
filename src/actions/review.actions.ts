@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import {
   actionError,
   actionSuccess,
@@ -17,8 +17,9 @@ import {
 import { reviewSchema } from "@/lib/validations/review";
 
 function revalidateProductReviewPaths(productId: string): void {
-  revalidateTag("products", "max");
-  revalidateTag(`product-${productId}`, "max");
+  updateTag("products");
+  updateTag(`product-${productId}`);
+  updateTag(`reviews-${productId}`);
   revalidatePath("/");
   revalidatePath(`/products/${productId}`);
   revalidatePath("/products");

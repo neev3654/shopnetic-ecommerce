@@ -13,6 +13,7 @@ export interface StarRatingProps {
   showValue?: boolean;
   count?: number;
   className?: string;
+  "aria-describedby"?: string;
 }
 
 const iconSizes = {
@@ -30,6 +31,7 @@ export function StarRating({
   showValue = false,
   count,
   className,
+  "aria-describedby": ariaDescribedBy,
 }: StarRatingProps) {
   const [hoverValue, setHoverValue] = useState<number | null>(null);
   const displayValue = hoverValue ?? value;
@@ -39,6 +41,7 @@ export function StarRating({
       <div
         role="radiogroup"
         aria-label="Rating"
+        aria-describedby={ariaDescribedBy}
         className={cn("inline-flex items-center gap-1", className)}
         onMouseLeave={() => setHoverValue(null)}
       >

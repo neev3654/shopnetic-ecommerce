@@ -1,5 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { Types } from "mongoose";
 import { AppError, NotFoundError } from "@/lib/api-response";
+import { connectToDatabase } from "@/lib/mongodb";
 import {
   getBrands,
   getCategoriesTree,
@@ -17,8 +19,11 @@ import {
 import {
   listReviews,
   type PaginatedReviewsResult,
+  type SerializedReview,
 } from "@/lib/services/review.service";
 import { firstQueryParam, slugifyCategory } from "@/lib/utils";
+import { Order } from "@/models/Order";
+import { Review } from "@/models/Review";
 
 const VALID_SORTS = new Set<ProductSortOption>([
   "newest",
@@ -187,6 +192,11 @@ export async function getCachedRelatedProducts(
   }
 }
 
+export interface ReviewRatingBreakdownItem {
+  stars: 5 | 4 | 3 | 2 | 1;
+  count: number;
+}
+
 export async function getCachedProductReviews(
   productId: string,
   page = 1,
@@ -208,6 +218,93 @@ export async function getCachedProductReviews(
     }
     throw error;
   }
+}
+
+export async function getCachedReviewBreakdown(
+  productId: string
+): Promise<ReviewRatingBreakdownItem[]> {
+  "use cache";
+  cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
+  cacheTag("products", `product-${productId}`, `reviews-${productId}`);
+
+  const empty: ReviewRatingBreakdownItem[] = [
+    { stars: 5, count: 0 },
+    { stars: 4, count: 0 },
+    { stars: 3, count: 0 },
+    { stars: 2, count: 0 },
+    { stars: 1, count: 0 },
+  ];
+
+  if (!Types.ObjectId.isValid(productId)) {
+    return empty;
+  }
+
+  await connectToDatabase();
+  const rows = await Review.aggregate<{ _id: number; count: number }>([
+    { $match: { product: new Types.ObjectId(productId) } },
+    { $group: { _id: "$rating", count: { $sum: 1 } } },
+  ]);
+
+  const counts = new Map<number, number>();
+  for (const row of rows) {
+    counts.set(row._id, row.count);
+  }
+
+  return empty.map((item) => ({
+    stars: item.stars,
+    count: counts.get(item.stars) ?? 0,
+  }));
+}
+
+export async function getUserReviewForProduct(
+  userId: string,
+  productId: string
+): Promise<SerializedReview | null> {
+  if (!Types.ObjectId.isValid(userId) || !Types.ObjectId.isValid(productId)) {
+    return null;
+  }
+
+  await connectToDatabase();
+  const doc = await Review.findOne({ product: productId, user: userId })
+    .populate("user", "name")
+    .lean();
+
+  if (!doc) {
+    return null;
+  }
+
+  const populatedUser = doc.user as unknown as {
+    _id: Types.ObjectId;
+    name?: string;
+  } | null;
+
+  const isVerifiedBuyer = Boolean(
+    await Order.exists({
+      user: userId,
+      status: "DELIVERED",
+      "items.product": productId,
+    })
+  );
+
+  return {
+    _id: doc._id.toString(),
+    product: doc.product.toString(),
+    user: {
+      _id: populatedUser?._id?.toString() ?? userId,
+      name: populatedUser?.name ?? "Customer",
+    },
+    rating: doc.rating,
+    comment: doc.comment,
+    verifiedPurchase: isVerifiedBuyer,
+    createdAt:
+      doc.createdAt instanceof Date
+        ? doc.createdAt.toISOString()
+        : String(doc.createdAt),
+    updatedAt:
+      doc.updatedAt instanceof Date
+        ? doc.updatedAt.toISOString()
+        : String(doc.updatedAt),
+  };
 }
 
 export async function getStaticProductIds(limit = 20): Promise<string[]> {
