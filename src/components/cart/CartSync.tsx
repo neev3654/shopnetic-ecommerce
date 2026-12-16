@@ -321,10 +321,9 @@ export function CartSync({ userId }: CartSyncProps) {
             const response = await fetch("/api/cart", { cache: "no-store" });
             if (response.ok) {
               const payload = (await response.json()) as {
-                success?: boolean;
-                data?: { items?: CartItem[] };
+                items?: CartItem[];
               };
-              const dbItems = payload?.data?.items;
+              const dbItems = payload?.items;
               if (Array.isArray(dbItems)) {
                 writeSessionSyncedUser(userId);
                 const latestState = useCartStore.getState();

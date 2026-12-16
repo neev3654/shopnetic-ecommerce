@@ -136,11 +136,10 @@ export function CheckoutFormClient({
       const response = await fetch("/api/cart", { cache: "no-store" });
       if (!response.ok) return;
       const payload = (await response.json()) as {
-        success?: boolean;
-        data?: { items?: CartItem[] };
+        items?: CartItem[];
       };
-      if (Array.isArray(payload?.data?.items)) {
-        useCartStore.getState().setItems(payload.data.items);
+      if (Array.isArray(payload?.items)) {
+        useCartStore.getState().setItems(payload.items);
       }
     } catch {
       // Ignore secondary refresh error; primary error message stays visible.
