@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath, revalidateTag } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import {
   actionError,
   actionSuccess,
@@ -15,19 +15,36 @@ import {
   type DeleteProductResult,
   type SerializedProduct,
 } from "@/lib/services/product.service";
+import { slugifyCategory } from "@/lib/utils";
 import { productPatchSchema, productSchema } from "@/lib/validations/product";
 
-function revalidateProductCaches(id?: string, category?: string): void {
-  revalidateTag("products", "max");
+function revalidateProductCaches(
+  id?: string,
+  category?: string,
+  subCategory?: string
+): void {
+  updateTag("products");
   if (id) {
-    revalidateTag(`product-${id}`, "max");
+    updateTag(`product-${id}`);
     revalidatePath(`/products/${id}`);
+    revalidatePath(`/admin/products/${id}/edit`);
   }
   revalidatePath("/");
   revalidatePath("/products");
+  revalidatePath("/categories");
+  revalidatePath("/admin");
   revalidatePath("/admin/products");
   if (category) {
-    revalidatePath(`/categories/${encodeURIComponent(category)}`);
+    const categorySlug = slugifyCategory(category);
+    if (categorySlug) {
+      revalidatePath(`/categories/${categorySlug}`);
+      if (subCategory) {
+        const subCategorySlug = slugifyCategory(subCategory);
+        if (subCategorySlug) {
+          revalidatePath(`/categories/${categorySlug}/${subCategorySlug}`);
+        }
+      }
+    }
   }
 }
 
@@ -43,7 +60,7 @@ export async function createProductAction(
     }
 
     const product = await createProduct(parsed.data);
-    revalidateProductCaches(product._id, product.category);
+    revalidateProductCaches(product._id, product.category, product.subCategory);
 
     return actionSuccess("Product created successfully.", product);
   } catch (error) {
@@ -64,7 +81,7 @@ export async function updateProductAction(
     }
 
     const product = await updateProduct(id, parsed.data);
-    revalidateProductCaches(product._id, product.category);
+    revalidateProductCaches(product._id, product.category, product.subCategory);
 
     return actionSuccess("Product updated successfully.", product);
   } catch (error) {
