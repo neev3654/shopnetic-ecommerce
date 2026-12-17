@@ -1,8 +1,15 @@
 "use client";
 
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
+
+const ConfirmDialog = dynamic(
+  () => import("@/components/ui/ConfirmDialog").then((mod) => mod.ConfirmDialog),
+  { ssr: false }
+);
 import {
   Badge,
   Breadcrumbs,
@@ -57,6 +64,7 @@ export function CartPageClient({
 }: CartPageClientProps) {
   const domHydrated = useHydrated();
   const storeHydrated = useCartStore(selectCartHasHydrated);
+  const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
   const items = useCartStore(selectCartItems);
   const totalItems = useCartStore(selectTotalItems);
   const subtotal = useCartStore(selectCartSubtotal);
@@ -108,10 +116,7 @@ export function CartPageClient({
             type="button"
             variant="outline"
             size="sm"
-            onClick={() => {
-              clearCart();
-              toast.success("Cart cleared.");
-            }}
+            onClick={() => setClearConfirmOpen(true)}
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
             Clear cart
@@ -313,6 +318,23 @@ export function CartPageClient({
           </Card>
         </div>
       )}
+
+      {clearConfirmOpen ? (
+        <ConfirmDialog
+          open={true}
+          onClose={() => setClearConfirmOpen(false)}
+          onConfirm={() => {
+            clearCart();
+            setClearConfirmOpen(false);
+            toast.success("Cart cleared.");
+          }}
+          title="Clear your shopping cart?"
+          description="All items will be removed from your cart. You can always add products back later."
+          confirmLabel="Clear Cart"
+          confirmVariant="danger"
+          requireReason={false}
+        />
+      ) : null}
     </div>
   );
 }

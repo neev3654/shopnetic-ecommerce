@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -14,6 +15,17 @@ import {
   getCachedNewArrivals,
 } from "@/lib/cache/catalog.cache";
 import { slugifyCategory } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  title: "Shopnetic — Modern Everyday Storefront",
+  description:
+    "Explore curated electronics, fashion, footwear, and home goods backed by real-time stock checks, verified buyer reviews, and Cash on Delivery.",
+  openGraph: {
+    title: "Shopnetic — Modern Everyday Storefront",
+    description:
+      "Explore curated electronics, fashion, footwear, and home goods with Cash on Delivery and 7-day returns.",
+  },
+};
 
 export default async function HomePage() {
   const [featuredProducts, newArrivals, categoriesTree] = await Promise.all([
@@ -164,8 +176,12 @@ export default async function HomePage() {
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product._id} product={product} />
+            {featuredProducts.map((product, idx) => (
+              <ProductCard
+                key={product._id}
+                product={product}
+                priorityImage={idx === 0}
+              />
             ))}
           </div>
         </section>

@@ -92,8 +92,12 @@ async function CatalogResults({
       ) : (
         <>
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-            {result.items.map((product) => (
-              <ProductCard key={product._id} product={product} />
+            {result.items.map((product, idx) => (
+              <ProductCard
+                key={product._id}
+                product={product}
+                priorityImage={idx === 0}
+              />
             ))}
           </div>
 
