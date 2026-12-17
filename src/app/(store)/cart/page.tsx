@@ -7,6 +7,10 @@ import { getServerShippingConfig } from "@/lib/shipping";
 
 export const metadata: Metadata = {
   title: "Shopping Cart",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 async function CartPageContent() {

@@ -1,7 +1,15 @@
 import { Suspense, type ReactNode } from "react";
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Card, CardContent, Skeleton } from "@/components/ui";
 import { requireGuest } from "@/lib/auth-helpers";
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 async function GuestLayoutGuard({ children }: { children: ReactNode }) {
   await connection();

@@ -1,10 +1,22 @@
 import { Suspense, type ReactNode } from "react";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { AdminAccessDenied } from "@/components/admin/AdminAccessDenied";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { getOptionalUser } from "@/lib/auth-helpers";
+
+export const metadata: Metadata = {
+  title: {
+    default: "Admin Console",
+    template: "%s | Admin | Shopnetic",
+  },
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 async function AdminAuthGuard({ children }: { children: ReactNode }) {
   await connection();

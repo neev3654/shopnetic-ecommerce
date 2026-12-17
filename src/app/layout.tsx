@@ -18,13 +18,31 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = (() => {
+  const raw = process.env.AUTH_URL?.trim();
+  if (!raw) return "http://localhost:3000";
+  try {
+    return new URL(raw).toString();
+  } catch {
+    return "http://localhost:3000";
+  }
+})();
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Shopnetic — Modern Everyday Storefront",
     template: "%s | Shopnetic",
   },
   description:
     "Shop curated electronics, fashion, footwear, and home essentials with Cash on Delivery.",
+  openGraph: {
+    type: "website",
+    siteName: "Shopnetic",
+    title: "Shopnetic — Modern Everyday Storefront",
+    description:
+      "Shop curated electronics, fashion, footwear, and home essentials with Cash on Delivery.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,9 +1,17 @@
 import { Suspense, type ReactNode } from "react";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { AccountSidebar } from "@/components/layout/AccountSidebar";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { getOptionalUser } from "@/lib/auth-helpers";
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 async function AccountAuthGuard({ children }: { children: ReactNode }) {
   await connection();
