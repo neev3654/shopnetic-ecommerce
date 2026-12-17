@@ -22,9 +22,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
               Shop
-            </h3>
+            </h2>
             <ul className="mt-3 space-y-2 text-sm text-[var(--ink-muted)]">
               <li>
                 <Link href="/products" className="hover:text-[var(--primary)]">
@@ -59,9 +59,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
               Account
-            </h3>
+            </h2>
             <ul className="mt-3 space-y-2 text-sm text-[var(--ink-muted)]">
               <li>
                 <Link href="/orders" className="hover:text-[var(--primary)]">
@@ -82,9 +82,9 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]">
               Company
-            </h3>
+            </h2>
             <ul className="mt-3 space-y-2 text-sm text-[var(--ink-muted)]">
               <li>
                 <Link href="/about" className="hover:text-[var(--primary)]">

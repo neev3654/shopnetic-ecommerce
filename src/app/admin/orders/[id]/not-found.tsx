@@ -13,7 +13,7 @@ export default function AdminOrderNotFound() {
       </p>
       <Link
         href="/admin/orders"
-        className="mt-5 inline-flex h-10 items-center rounded-[var(--radius-md)] bg-cyan-600 px-4 text-sm font-medium text-white hover:bg-cyan-700"
+        className="mt-5 inline-flex h-10 items-center rounded-[var(--radius-md)] bg-cyan-700 px-4 text-sm font-medium text-white hover:bg-cyan-800"
       >
         Back to Orders Queue
       </Link>

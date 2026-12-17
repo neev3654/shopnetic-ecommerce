@@ -6,7 +6,7 @@
   --surface-subtle: #f1f5f9;
   --ink: #0f172a;
   --ink-muted: #475569;
-  --ink-subtle: #64748b;
+  --ink-subtle: #526075;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
   --primary: #4f46e5;
@@ -29,7 +29,7 @@
 .admin-theme {
   --admin-sidebar: #0b1120;
   --admin-sidebar-hover: #1e293b;
-  --admin-sidebar-active: #0891b2;
+  --admin-sidebar-active: #0e7490;
   --admin-accent: #06b6d4;
   --admin-surface: #f1f5f9;
 }

@@ -13,6 +13,7 @@ export interface UserDropdownProps {
 export function UserDropdown({ user }: UserDropdownProps) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -29,6 +30,7 @@ export function UserDropdown({ user }: UserDropdownProps) {
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
+        triggerRef.current?.focus();
       }
     };
 
@@ -62,6 +64,7 @@ export function UserDropdown({ user }: UserDropdownProps) {
   return (
     <div ref={containerRef} className="relative">
       <button
+        ref={triggerRef}
         type="button"
         aria-expanded={open}
         aria-haspopup="menu"

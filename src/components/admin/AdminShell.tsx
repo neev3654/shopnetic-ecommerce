@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { logoutAction } from "@/actions/auth.actions";
+import { useDialogFocusTrap } from "@/hooks/useDialogFocusTrap";
 import { cn } from "@/lib/utils";
 
 const ADMIN_NAV_LINKS = [
@@ -38,6 +39,10 @@ export function AdminShell({
 }: AdminShellProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileDrawerRef = useRef<HTMLElement>(null);
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
+
+  useDialogFocusTrap(mobileOpen, mobileDrawerRef, closeMobile);
 
   const isActive = (href: string) => {
     if (href === "/admin") return pathname === "/admin";
@@ -118,6 +123,12 @@ export function AdminShell({
 
   return (
     <div className="admin-theme flex min-h-screen bg-[var(--admin-surface)]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--radius-md)] focus:bg-cyan-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 bg-[var(--admin-sidebar)] lg:block">
         {navContent}
@@ -130,7 +141,14 @@ export function AdminShell({
             className="fixed inset-0 bg-slate-950/60"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 w-64 bg-[var(--admin-sidebar)]">
+          <aside
+            ref={mobileDrawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Admin navigation drawer"
+            tabIndex={-1}
+            className="relative z-10 w-64 bg-[var(--admin-sidebar)] outline-none"
+          >
             {navContent}
           </aside>
         </div>
@@ -165,7 +183,9 @@ export function AdminShell({
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-1 p-4 outline-none sm:p-6 lg:p-8">
+          {children}
+        </main>
       </div>
     </div>
   );

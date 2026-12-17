@@ -40,7 +40,7 @@ async function AdminDashboardHeader() {
 
       <Link
         href="/admin/orders"
-        className="inline-flex h-10 items-center gap-2 rounded-[var(--radius-md)] bg-cyan-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-cyan-700"
+        className="inline-flex h-10 items-center gap-2 rounded-[var(--radius-md)] bg-cyan-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-cyan-800"
       >
         Review Pending Orders
         <ArrowRight className="h-4 w-4" aria-hidden="true" />

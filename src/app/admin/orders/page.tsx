@@ -171,7 +171,7 @@ async function AdminOrdersContent({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                 isActive
-                  ? "border-cyan-600 bg-cyan-600 text-white"
+                  ? "border-cyan-700 bg-cyan-700 text-white"
                   : "border-[var(--border)] bg-[var(--surface)] text-[var(--ink-muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
               )}
             >

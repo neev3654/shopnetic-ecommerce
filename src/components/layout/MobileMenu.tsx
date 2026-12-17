@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Link from "next/link";
 import { Heart, Menu, Package, ShieldCheck, X } from "lucide-react";
 import { LogoutFormButton } from "@/components/layout/LogoutFormButton";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { SearchBox } from "@/components/layout/SearchBox";
+import { useDialogFocusTrap } from "@/hooks/useDialogFocusTrap";
 import type { SessionUser } from "@/lib/auth-helpers";
 
 export interface MobileMenuProps {
@@ -14,19 +15,10 @@ export interface MobileMenuProps {
 
 export function MobileMenu({ user }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const handleClose = useCallback(() => setOpen(false), []);
 
-  useEffect(() => {
-    if (!open) return;
-
-    const handleKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    };
-
-    document.addEventListener("keydown", handleKey);
-    return () => document.removeEventListener("keydown", handleKey);
-  }, [open]);
+  useDialogFocusTrap(open, drawerRef, handleClose);
 
   return (
     <div className="md:hidden">
@@ -41,7 +33,14 @@ export function MobileMenu({ user }: MobileMenuProps) {
       </button>
 
       {open ? (
-        <div className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-[var(--border)] bg-[var(--surface)] p-4">
+        <div
+          ref={drawerRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation menu"
+          tabIndex={-1}
+          className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto border-t border-[var(--border)] bg-[var(--surface)] p-4 outline-none"
+        >
           <div className="space-y-4">
             <SearchBox onSearch={() => setOpen(false)} />
 

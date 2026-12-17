@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useCallback, useRef, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Filter, SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { useDialogFocusTrap } from "@/hooks/useDialogFocusTrap";
 import type { BrandCount, CategoryTreeNode } from "@/lib/services/product.service";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +21,10 @@ export function ProductsFilterSidebar({
   const router = useRouter();
   const searchParams = useSearchParams();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileDrawerRef = useRef<HTMLElement>(null);
+  const closeMobile = useCallback(() => setMobileOpen(false), []);
+
+  useDialogFocusTrap(mobileOpen, mobileDrawerRef, closeMobile);
 
   const currentCategory = searchParams.get("category") ?? "";
   const currentSubCategory = searchParams.get("subCategory") ?? "";
@@ -297,7 +302,14 @@ export function ProductsFilterSidebar({
             className="fixed inset-0 bg-slate-950/50"
             onClick={() => setMobileOpen(false)}
           />
-          <aside className="relative z-10 h-full w-80 max-w-full overflow-y-auto bg-[var(--surface)] p-5 shadow-xl">
+          <aside
+            ref={mobileDrawerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Filter products"
+            tabIndex={-1}
+            className="relative z-10 h-full w-80 max-w-full overflow-y-auto bg-[var(--surface)] p-5 shadow-xl outline-none"
+          >
             <div className="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
               <span className="text-sm font-semibold text-[var(--ink)]">
                 Filter Products
